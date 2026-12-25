@@ -176,6 +176,12 @@ class Settings(BaseSettings):
     DOWNLOAD_URL_TTL_SECONDS: int = 300
     UPLOAD_MAX_BYTES: int = 10 * 1024 * 1024
 
+    # ── Gemini AI (Document Intelligence & Care Triage) ──────────────────
+    GEMINI_API_KEY: str = ""
+    GEMINI_MODEL: str = "gemini-2.5-flash"
+    # Enables mock AI responses in non-production environments when true or key is blank.
+    GEMINI_MOCK_ENABLED: bool = True
+
     # ── Maps ─────────────────────────────────────────────────────────────
     GOOGLE_MAPS_API_KEY: str = ""
     # Address <-> coordinates lookups use OpenStreetMap's free Nominatim service. Its usage

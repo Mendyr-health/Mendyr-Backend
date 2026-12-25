@@ -74,6 +74,11 @@ class PaymentError(AppError):
     code = "payment_error"
 
 
+class ThirdPartyServiceError(AppError):
+    status_code = status.HTTP_502_BAD_GATEWAY
+    code = "third_party_service_error"
+
+
 def _format_validation_errors(errors: Sequence[Any]) -> str:
     """`field: message` per error, readable enough to show a user as-is (the raw
     `exc.errors()` repr is a Python list of dicts)."""

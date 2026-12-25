@@ -11,6 +11,7 @@ from app.models.booking import (
     VisitTrackingPing,
 )
 from app.models.config import Config
+from app.models.medical_ai import CareTriageSession, MedicalDocumentExtraction
 from app.models.medical_document import MedicalDocument
 from app.models.notification import Notification
 from app.models.patient import PatientProfile
@@ -37,9 +38,11 @@ __all__ = [
     "BookingStatusHistory",
     "BookingVisit",
     "CarePlan",
+    "CareTriageSession",
     "VisitTrackingPing",
     "Config",
     "MedicalDocument",
+    "MedicalDocumentExtraction",
     "Notification",
     "PatientProfile",
     "Payment",

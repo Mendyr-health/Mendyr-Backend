@@ -80,6 +80,10 @@ class StorageService:
     def view_url(self, file_key: str) -> str:
         return self.s3.presign_download(file_key)
 
+    def get_bytes(self, file_key: str) -> bytes:
+        """Read raw bytes for server-side processing (e.g. AI document extraction)."""
+        return self.s3.get_bytes(file_key)
+
     def delete(self, file_key: str) -> None:
         """Best-effort: a failed delete leaves an orphaned object, not a broken request."""
         try:

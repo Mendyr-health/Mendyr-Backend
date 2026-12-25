@@ -14,6 +14,7 @@ celery_app = Celery(
     broker=settings.CELERY_BROKER_URL,
     backend=settings.CELERY_RESULT_BACKEND,
     include=[
+        "app.workers.tasks.medical_ai",
         "app.workers.tasks.notifications",
         "app.workers.tasks.payouts",
         "app.workers.tasks.reminders",
