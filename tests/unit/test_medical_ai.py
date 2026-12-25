@@ -111,7 +111,6 @@ def test_score_professional_ranking():
         total_visits_completed=60,
         languages_spoken=["Hindi", "English"],
         preferred_languages=["Hindi"],
-        digilocker_verified=True,
     )
     weak_score, _ = score_professional(
         service_match=False,
@@ -121,10 +120,8 @@ def test_score_professional_ranking():
         total_visits_completed=2,
         languages_spoken=["Marathi"],
         preferred_languages=["Hindi"],
-        digilocker_verified=False,
     )
     assert strong_score > weak_score
-    assert "DigiLocker verified" in strong_reasons
     assert any("Hindi" in r for r in strong_reasons)
 
 
@@ -243,19 +240,16 @@ def _build_fixture():
         id=uuid.uuid4(),
         full_name="Ananya Verma",
         role=UserRole.PATIENT,
-        digilocker_verified=False,
     )
     pro_user = SimpleNamespace(
         id=uuid.uuid4(),
         full_name="Priya Sharma",
         role=UserRole.PROFESSIONAL,
-        digilocker_verified=True,
     )
     other_pro_user = SimpleNamespace(
         id=uuid.uuid4(),
         full_name="Ravi Kumar",
         role=UserRole.PROFESSIONAL,
-        digilocker_verified=False,
     )
     pro_profile = SimpleNamespace(
         id=uuid.uuid4(),
@@ -389,7 +383,6 @@ async def test_triage_service_end_to_end():
         role=UserRole.PROFESSIONAL,
         referral_code="REF123",
     )
-    real_user.digilocker_verified = True  # type: ignore[attr-defined]
     real_pro = ProfessionalProfile(
         id=pro_profile.id,
         user_id=pro_user.id,
@@ -414,7 +407,6 @@ async def test_triage_service_end_to_end():
     assert out.recommended_services and out.recommended_services[0]["id"] == str(svc.id)
     assert len(out.matched_professionals) == 1
     assert out.matched_professionals[0].full_name == "Priya Sharma"
-    assert out.matched_professionals[0].digilocker_verified is True
     assert any(isinstance(o, CareTriageSession) for o in db.added)
 
     # Emergency short-circuits professional matching
@@ -441,7 +433,6 @@ async def test_ai_http_endpoints_smoke(monkeypatch):
         role=UserRole.PROFESSIONAL,
         referral_code="REF123",
     )
-    real_user.digilocker_verified = True  # type: ignore[attr-defined]
     db.put(User, real_user)
 
     monkeypatch.setattr("app.services.medical_ai_service.StorageService", lambda: storage)

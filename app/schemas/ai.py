@@ -133,7 +133,6 @@ class RankedProfessionalOut(BaseModel):
     total_visits_completed: int
     distance_km: float | None = None
     languages_spoken: list[str] = Field(default_factory=list)
-    digilocker_verified: bool = False
     match_score: float
     match_reasons: list[str] = Field(default_factory=list)
 

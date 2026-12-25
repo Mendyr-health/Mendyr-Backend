@@ -32,7 +32,6 @@ def score_professional(
     total_visits_completed: int,
     languages_spoken: list[str],
     preferred_languages: list[str],
-    digilocker_verified: bool,
 ) -> tuple[float, list[str]]:
     """Deterministic weighted ranking score (0.0 to 1.0) with human-readable reasons."""
     reasons: list[str] = []
@@ -63,16 +62,11 @@ def score_professional(
     else:
         lang_score = 1.0
 
-    dl_score = 1.0 if digilocker_verified else 0.0
-    if digilocker_verified:
-        reasons.append("DigiLocker verified")
-
     total = (
         0.35 * skill_score
         + 0.25 * dist_score
-        + 0.20 * outcome_score
+        + 0.25 * outcome_score
         + 0.15 * lang_score
-        + 0.05 * dl_score
     )
     return round(total, 4), reasons
 
@@ -219,7 +213,6 @@ class TriageService:
                 total_visits_completed=int(pro.total_visits_completed or 0),
                 languages_spoken=languages,
                 preferred_languages=rec.preferred_languages,
-                digilocker_verified=bool(getattr(user, "digilocker_verified", False)),
             )
             ranked.append(
                 RankedProfessionalOut(
@@ -231,7 +224,6 @@ class TriageService:
                     total_visits_completed=int(pro.total_visits_completed or 0),
                     distance_km=round(dist_km, 2) if dist_km is not None else None,
                     languages_spoken=languages,
-                    digilocker_verified=bool(getattr(user, "digilocker_verified", False)),
                     match_score=score,
                     match_reasons=reasons,
                 )
